@@ -5,10 +5,10 @@
 - 在线地址：https://aiisnothing.github.io/solodancing-privacy/
 - 页面文件：[`index.html`](index.html)
 
-App 的全部视频处理均在用户设备本机完成，不联网、不收集任何数据。
+视频处理在用户设备本机完成。政策说明版本检查、会员功能以及需要用户选择开启的使用分析。
 
 ---
 
 This repository hosts the privacy policy for the iOS app **SoloDancing**.
-All video processing happens entirely on-device; the app has no networking
-code and collects no data.
+Video processing happens on-device. The policy covers update checks,
+membership, and opt-in usage analytics.
