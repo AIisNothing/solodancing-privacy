@@ -58,6 +58,14 @@
   hr { border: 0; border-top: 1px solid var(--line); margin: 56px 0 0; }
   .en { color: var(--fg); }
   .en h1 { font-size: 24px; }
+  main:has(> #en:target) > #zh-Hans,
+  main:has(> #zh-Hans:target) > #en,
+  main:has(> section:target) > hr { display: none; }
+  main:has(> #en:target) .footer-zh,
+  main:has(> #zh-Hans:target) .footer-en { display: none; }
+  .footer-en { display: none; }
+  main:has(> #en:target) .footer-en { display: inline; }
+  .language-link { margin-top: 12px; }
   footer {
     margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     color: var(--muted); font-size: 14px;
@@ -71,10 +79,12 @@
 <body>
 <main>
 
+<section id="zh-Hans" lang="zh-CN">
 <header>
   <h1>隐私政策</h1>
   <p class="meta">SoloDancing舞蹈直拍 · 本版自提供可选使用分析的 iOS 版本发布之日起生效</p>
-  <p><a href="before-analytics.html">查看适用于旧版 App 的隐私政策</a></p>
+  <p><a href="before-analytics.html#zh-Hans">查看适用于旧版 App 的隐私政策</a></p>
+  <p class="language-link"><a href="#en">英文</a></p>
 </header>
 
 <div class="lead">
@@ -135,12 +145,15 @@
 <p>本政策适用于由李涛（App Store 显示为「涛 李」）提供的 SoloDancing iOS App。对本政策有疑问，或希望行使个人信息相关权利，请通过下列邮箱联系。</p>
 <p><strong>邮箱：</strong><a href="mailto:support@solodancing.cn">support@solodancing.cn</a></p>
 
+</section>
+
 <hr>
 
-<div class="en" lang="en">
+<section id="en" class="en" lang="en">
 <h1 style="margin-top:48px">Privacy Policy</h1>
 <p class="meta">SoloDancing · This revision takes effect when the iOS version offering optional usage analytics is released.</p>
-<p><a href="before-analytics.html">View the privacy policy for earlier app versions</a></p>
+<p><a href="before-analytics.html#en">View the privacy policy for earlier app versions</a></p>
+<p class="language-link"><a href="#zh-Hans">Simplified Chinese</a></p>
 
 <div class="lead">
   <p><strong>Video processing happens on your device. You can choose whether to share app usage data to help us improve the product.</strong></p>
@@ -170,18 +183,19 @@
   </tr>
 </table>
 </div>
-<p>The app does <strong>not</strong> request camera, microphone, location, contacts, calendar, or health permissions.</p>
+<p>The app does <strong>not</strong> request camera, microphone, location, contacts, calendar, health data, or any other permissions.</p>
 
 <h2>3. Where Your Videos Go</h2>
 <p><strong>Nowhere. They stay on your device.</strong></p>
 <ul>
   <li>Detection, tracking, editing, and rendering all run locally on your device</li>
-  <li>Temporary files are kept inside the app's private sandbox and are removed when you uninstall the app</li>
+  <li>Temporary files generated during processing are stored in the app's private sandbox, which other apps cannot access</li>
+  <li>These temporary files are removed when you uninstall the app</li>
 </ul>
 
 <h2>4. Third Parties</h2>
 <p>The SoloDancing operator uses the data for product analytics on servers operated by us in Beijing, mainland China, using infrastructure provided by Alibaba Cloud. We do not integrate third-party advertising or analytics services or sell usage analytics data. Apple handles App Store purchases under its applicable terms and privacy policy.</p>
-<p>The app bundles the open-source <strong>ONNX Runtime</strong> inference library and a local AI detection model. Both run entirely on-device and perform <strong>no network communication</strong>.</p>
+<p>The app bundles the open-source <strong>ONNX Runtime</strong> inference library and a local AI detection model. Both run entirely on-device and perform <strong>no network communication</strong> and do not send data anywhere.</p>
 
 <h2>5. Data Retention and Deletion</h2>
 <p>We keep raw usage events for 30 days and daily totals without installation identifiers for 12 months. To distinguish first use from a returning installation, we separately keep the random installation identifier and its first active date. This record can be removed on request. You may use the email address below to request access to, correction of, or deletion of analytics records associated with your installation. We handle requests under applicable law. Uninstalling the app removes its local data. You manage any videos saved to your photo library.</p>
@@ -197,12 +211,22 @@
 
 <h2>9. Contact</h2>
 <p>This policy applies to the SoloDancing iOS app provided by Li Tao (listed on the App Store as “涛 李”). For policy questions and privacy rights requests, contact <a href="mailto:support@solodancing.cn">support@solodancing.cn</a></p>
-</div>
+</section>
 
 <footer>
-  SoloDancing舞蹈直拍
+  <span class="footer-zh">SoloDancing舞蹈直拍</span>
+  <span class="footer-en">SoloDancing</span>
 </footer>
 
 </main>
+<script>
+  function updatePolicyLanguage() {
+    const english = location.hash === "#en";
+    document.documentElement.lang = english ? "en" : "zh-CN";
+    document.title = english ? "Privacy Policy · SoloDancing" : "隐私政策 · SoloDancing舞蹈直拍";
+  }
+  window.addEventListener("hashchange", updatePolicyLanguage);
+  updatePolicyLanguage();
+</script>
 </body>
 </html>
