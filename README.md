@@ -15,4 +15,4 @@ This repository hosts the privacy policy for the iOS app **SoloDancing**.
 Video processing happens on-device. The policy covers update checks,
 membership, and opt-in usage analytics.
 
-The app selects its active language using the URL fragment. An unqualified URL still displays both versions for existing links. The same fragment works on the archived policy. The language selection changes only presentation.
+The app selects its active language using the URL query with a matching fragment, so embedded browsers that drop the initial fragment can still display the selected language. An unqualified URL still displays both versions for existing links. The same fragment works on the archived policy. The language selection changes only presentation.

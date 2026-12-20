@@ -4,6 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>隐私政策 · SoloDancing舞蹈直拍</title>
+<script>
+  function updatePolicyLanguage() {
+    const fragment = location.hash.slice(1);
+    const requested = new URLSearchParams(location.search).get("lang");
+    const supported = ["en", "zh-Hans"];
+    const language = supported.includes(fragment) ? fragment : requested;
+    if (supported.includes(language)) {
+      document.documentElement.dataset.policyLanguage = language;
+    } else {
+      delete document.documentElement.dataset.policyLanguage;
+    }
+    const english = language === "en";
+    document.documentElement.lang = english ? "en" : "zh-CN";
+    document.title = english ? "Privacy Policy · SoloDancing" : "隐私政策 · SoloDancing舞蹈直拍";
+  }
+  window.addEventListener("hashchange", updatePolicyLanguage);
+  updatePolicyLanguage();
+</script>
 <style>
   :root {
     --bg: #ffffff;
@@ -58,12 +76,17 @@
   hr { border: 0; border-top: 1px solid var(--line); margin: 56px 0 0; }
   .en { color: var(--fg); }
   .en h1 { font-size: 24px; }
+  html[data-policy-language="en"] #zh-Hans,
+  html[data-policy-language="zh-Hans"] #en,
+  html[data-policy-language] main > hr,
   main:has(> #en:target) > #zh-Hans,
   main:has(> #zh-Hans:target) > #en,
   main:has(> section:target) > hr { display: none; }
+  html[data-policy-language="en"] .footer-zh,
   main:has(> #en:target) .footer-zh,
   main:has(> #zh-Hans:target) .footer-en { display: none; }
   .footer-en { display: none; }
+  html[data-policy-language="en"] .footer-en,
   main:has(> #en:target) .footer-en { display: inline; }
   .language-link { margin-top: 12px; }
   footer {
@@ -83,7 +106,7 @@
 <header>
   <h1>隐私政策</h1>
   <p class="meta">SoloDancing舞蹈直拍 · 生效日期：2026 年 7 月 28 日</p>
-  <p class="language-link"><a href="#en">英文</a></p>
+  <p class="language-link"><a href="?lang=en#en">英文</a></p>
 </header>
 
 <div class="lead">
@@ -160,7 +183,7 @@
 <section id="en" class="en" lang="en">
 <h1 style="margin-top:48px">Privacy Policy</h1>
 <p class="meta">SoloDancing · Effective date: July 28, 2026</p>
-<p class="language-link"><a href="#zh-Hans">Simplified Chinese</a></p>
+<p class="language-link"><a href="?lang=zh-Hans#zh-Hans">Simplified Chinese</a></p>
 
 <div class="lead">
   <p><strong>In one sentence: this app collects nothing, uploads nothing, and shares nothing.</strong></p>
@@ -230,14 +253,5 @@
 </footer>
 
 </main>
-<script>
-  function updatePolicyLanguage() {
-    const english = location.hash === "#en";
-    document.documentElement.lang = english ? "en" : "zh-CN";
-    document.title = english ? "Privacy Policy · SoloDancing" : "隐私政策 · SoloDancing舞蹈直拍";
-  }
-  window.addEventListener("hashchange", updatePolicyLanguage);
-  updatePolicyLanguage();
-</script>
 </body>
 </html>
